@@ -1,0 +1,25 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core">
+  <Dialog
+    id="gameModeDialog"
+    title="{i18n>gameModeSelection}"
+    type="Standard">
+    <content>
+      <VBox class="sapUiSmallMargin">
+        <Label text="{i18n>gameModeSelectionLabel}"/>
+        <RadioButtonGroup
+          id="gameModeGroup"
+          selectedIndex="0">
+          <RadioButton key="3" text="3"/>
+          <RadioButton key="5" text="5"/>
+          <RadioButton key="7" text="7"/>
+        </RadioButtonGroup>
+      </VBox>
+    </content>
+    <buttons>
+      <Button text="OK" press="onGameModeOK"/>
+      <Button text="Cancel" press="onGameModeCancel"/>
+    </buttons>
+  </Dialog>
+</core:FragmentDefinition>

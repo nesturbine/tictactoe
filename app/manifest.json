@@ -1,0 +1,127 @@
+{
+  "sap.app": {
+    "id": "tictactoe",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "1.0.0"
+    },
+	"dataSources": {
+		"ticTacToeService": {
+			"uri": "/odata/v4/tic-tac-toe/",
+        	"type": "OData",
+			"settings": {
+				"odataVersion": "4.0",
+				"annotations": []
+			}
+		}
+	},
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}"
+  },
+  "sap.ui": {
+    "technology": "UI5"
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "tictactoe.view.App",
+      "type": "XML",
+      "async": true,
+			"id": "app"
+    },
+    "dependencies": {
+      "minUI5Version": "1.96.0",
+      "libs": {
+				"sap.f": {},
+				"sap.m": {},
+				"sap.ui.core": {},
+				"sap.uxap": {
+					"minVersion": ""
+				}
+			}
+    },
+    "models": {
+      "": {
+        "type": "sap.ui.model.json.JSONModel"
+      },
+	"appServ": {
+		"dataSource": "ticTacToeService",
+		"preload": true,
+		"settings": {
+			"synchronizationMode": "None",
+			"operationMode": "Server",
+			"autoExpandSelect": true
+		}
+	},
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "tictactoe.i18n.i18n"
+        }
+      }
+    },
+    "routing": {
+			"config": {
+				"routerClass": "sap.m.routing.Router",
+				"viewType": "XML",
+				"viewPath": "tictactoe.view",
+				"controlId": "app",
+				"controlAggregation": "pages",
+				"bypassed": {
+					"target": [
+						"notFound"
+					]
+				},
+				"async": true
+			},
+			"routes": [
+				{
+					"pattern": "",
+					"name": "main",
+					"target": [
+						"main"
+					]
+				},
+				{
+					"name": "game",
+					"pattern": "Game/{difficulty}/{gameMode}",
+					"target": [
+						"Game"
+					]
+				},
+				{
+					"name": "gameOngoing",
+					"pattern": "Game/ongoing",
+					"target": [
+						"Game"
+					]
+				}
+			],
+			"targets": {
+				"main": {
+					"viewName": "Main",
+					"viewId": "main",
+					"viewLevel": 1
+				},
+				"notFound": {
+					"viewName": "NotFound",
+					"viewId": "notFound"
+				},
+				"Game": {
+					"viewType": "XML",
+					"viewName": "Game",
+					"viewLevel": 2,
+					"viewId": "Game"
+				}
+			}
+		},
+		"flexEnabled": true,
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    }
+  }
+}

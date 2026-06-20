@@ -1,0 +1,47 @@
+<mvc:View
+  controllerName="tictactoe.controller.Main"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"> 
+  <Page title="{i18n>appTitle}">
+    <content>
+      <VBox class="sapUiMediumMargin">
+        <HBox justifyContent="SpaceBetween" class="sapUiSmallMarginBottom">
+          <StandardTile title="{i18n>tile1Title}" press="onNavigateToGameEasy" icon="sap-icon://game"/>
+          <StandardTile title="{i18n>tile3Title}" press="onNavigateToGame2p" icon="sap-icon://game"/>
+          <StandardTile title="{i18n>tile2Title}" press="onNavigateToGameNormal" icon="sap-icon://game"/>
+        </HBox>
+        <Table id="gameTable" items="{model: 'appServ', path: '/Games'}">
+          <headerToolbar>
+            <Toolbar>
+              <Title text="{i18n>gamesTableTitle}"/>
+            </Toolbar>
+          </headerToolbar>
+          <columns>
+            <Column>
+              <Text text="{i18n>createdAtColumn}"/>
+            </Column>
+            <Column>
+              <Text text="{i18n>statusColumn}"/>
+            </Column>
+            <Column>
+              <Text text="{i18n>winnerColumn}"/>
+            </Column>
+            <Column>
+              <Text text="{i18n>modeColumn}"/>
+            </Column>
+            
+          </columns>
+          <items>
+            <ColumnListItem type="{= ${appServ>status} === 'ongoing' ? 'Navigation' : 'Inactive' }" press="onPlayGame">
+              <Text text="{appServ>createdAt}"/>
+              <Text text="{appServ>status}"/>
+              <Text text="{appServ>winner}"/>
+              <Text text="{appServ>gameMode}"/>
+            </ColumnListItem>
+          </items>
+        </Table>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

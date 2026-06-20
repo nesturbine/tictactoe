@@ -1,0 +1,16 @@
+specVersion: '2.2'
+metadata:
+  name: ui5-freestyle-app
+type: application
+resources:
+  configuration:
+    paths:
+      webapp: webapp
+server:
+  customMiddleware:
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        backend:
+          - path: /odata
+            url: http://localhost:4004/odata
