@@ -5,8 +5,8 @@ module.exports = cds.service.impl(async (srv) => {
   const db = await cds.connect.to('db');
   const { Games } = srv.entities;
   this.aiClient = new GoogleGenAI({ 
-    apiKey: 'AQ.Ab8RN6KD9hMLvqHZLv4D4sBUJH4cu8uhOasXAdww-l-EEUsKZg',
-    proyect: 'projects/165575503534'
+    apiKey: '', // gemini api key
+    proyect: '' // ? optional ?
   });
 
   // Create handler
